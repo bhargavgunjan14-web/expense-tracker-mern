@@ -55,5 +55,13 @@ router.put("/:id", async (req, res) => {
     res.status(400).json({ message: err.message });
   }
 });
-
+// GET: one expense by id
+router.get("/:id", async (req, res) => {
+  try {
+    const expense = await Expense.findById(req.params.id);
+    res.json(expense);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 module.exports = router;
